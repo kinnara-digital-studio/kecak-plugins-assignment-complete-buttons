@@ -9,4 +9,10 @@
     </#if>
     </#list>
     </div>
+    
+    <script>
+	    $(document).ready( function(){
+	        $("input#assignmentComplete").remove();
+	    });
+    </script>
 </div>
