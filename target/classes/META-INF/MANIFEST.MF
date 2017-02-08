@@ -1,5 +1,5 @@
 Manifest-Version: 1.0
-Bnd-LastModified: 1486324854874
+Bnd-LastModified: 1486541966323
 Build-Jdk: 1.7.0_80
 Built-By: Julio
 Bundle-Activator: com.kecakPlugin.submitPlugin.Activator
@@ -16,17 +16,17 @@ Embed-StripGroup: true
 Embed-Transitive: true
 Export-Package: com.kecakPlugin.submitPlugin;uses:="org.joget.apps.form.
  model,org.osgi.framework";version="1.0.0.SNAPSHOT"
-Import-Package: org.joget.apps.form.model,org.joget.report.service,org.j
- oget.commons.util,org.joget.apps.workflow.lib,org.joget.directory.dao,o
- rg.joget.directory.model,org.joget.apps.app.dao,org.joget.apps.form.dao
- ,org.osgi.framework;version="1.3.0",org.joget.workflow.model.dao,org.jo
- get.apps.app.model,javax.servlet,javax.servlet.http,org.joget.plugin.ba
- se,org.joget.apps.app.lib,org.joget.apps.form.service,org.joget.apps.da
- talist.model,org.joget.apps.userview.model,org.joget.plugin.property.se
- rvice,org.joget.workflow.util,org.joget.report.model,org.joget.workflow
- .model.service,org.joget.apps.datalist.lib,org.joget.apps.list.service,
- org.joget.plugin.property.model,org.joget.report.dao,org.joget.apps.dat
- alist.service,org.joget.apps.userview.service,org.joget.apps.app.servic
- e,org.joget.directory.model.service,org.joget.workflow.model,org.joget.
- apps.form.lib,org.joget.apps.userview.lib
+Import-Package: org.joget.apps.app.lib,org.joget.apps.datalist.service,o
+ rg.joget.workflow.model.service,org.joget.apps.userview.model,org.joget
+ .apps.app.dao,org.joget.apps.form.dao,org.joget.directory.dao,org.joget
+ .plugin.property.model,org.joget.apps.app.model,org.joget.report.servic
+ e,org.joget.apps.datalist.lib,org.joget.apps.userview.service,org.joget
+ .directory.model,org.joget.apps.app.service,org.joget.apps.workflow.lib
+ ,org.joget.workflow.util,org.joget.report.model,org.joget.apps.datalist
+ .model,org.joget.apps.form.service,org.joget.report.dao,org.joget.apps.
+ userview.lib,org.joget.plugin.base,javax.servlet,org.joget.workflow.mod
+ el,org.joget.apps.form.model,javax.servlet.http,org.osgi.framework;vers
+ ion="1.3.0",org.joget.commons.util,org.joget.workflow.model.dao,org.jog
+ et.apps.form.lib,org.joget.apps.list.service,org.joget.plugin.property.
+ service,org.joget.directory.model.service
 Tool: Bnd-2.1.0.20130426-122213

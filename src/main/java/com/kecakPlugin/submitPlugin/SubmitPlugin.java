@@ -5,11 +5,12 @@ import java.util.Map;
 import org.joget.apps.app.service.AppService;
 import org.joget.apps.app.service.AppUtil;
 import org.joget.apps.form.model.Form;
+import org.joget.apps.form.model.FormBuilderPaletteElement;
 import org.joget.apps.form.model.FormButton;
 import org.joget.apps.form.model.FormData;
 import org.joget.apps.form.service.FormUtil;
 
-public class SubmitPlugin extends FormButton{
+public class SubmitPlugin extends FormButton implements FormBuilderPaletteElement{
 
 	public FormData actionPerformed(Form form, FormData formData) {
 		// TODO Auto-generated method stub
@@ -55,7 +56,7 @@ public class SubmitPlugin extends FormButton{
 	}
 	
 	public int getFormBuilderPosition() {
-	    return 2100;
+	    return 1;
 	}
 	
 	
@@ -68,5 +69,10 @@ public class SubmitPlugin extends FormButton{
 		return "<label><button type='submit' value='Submit' >Approve</button> </label> "
 				+ "<label><button type='submit' value='Reject'>Reject</button> </label>";
     }
+
+	public String getFormBuilderIcon() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 }
