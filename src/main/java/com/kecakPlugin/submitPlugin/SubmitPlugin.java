@@ -6,57 +6,69 @@ import org.joget.apps.app.service.AppService;
 import org.joget.apps.app.service.AppUtil;
 import org.joget.apps.form.model.Form;
 import org.joget.apps.form.model.FormBuilderPaletteElement;
-import org.joget.apps.form.model.FormButton;
 import org.joget.apps.form.model.FormData;
+import org.joget.apps.form.model.FormRow;
+import org.joget.apps.form.model.FormRowSet;
 import org.joget.apps.form.service.FormUtil;
-import org.joget.workflow.model.WorkflowAssignment;
-import org.joget.workflow.model.service.WorkflowManager;
+import org.joget.apps.workflow.lib.AssignmentCompleteButton;
 
-public class SubmitPlugin extends FormButton implements FormBuilderPaletteElement{
-	
-	
+public class SubmitPlugin extends AssignmentCompleteButton implements FormBuilderPaletteElement{
 	public FormData actionPerformed(Form form, FormData formData) {
-		// TODO Auto-generated method stub
+		formData = super.actionPerformed(form, formData);
+		
 		AppService appService = (AppService) FormUtil.getApplicationContext().getBean("appService");
-        FormData updatedFormData = appService.submitForm(form, formData, false);
-        
-		return updatedFormData;
+        formData = appService.submitForm(form, formData, false);
+		
+		return formData;
+	}
+	
+	@Override
+	public FormRowSet formatData(FormData formData) {
+        FormRowSet rowSet = null;
+
+        // get value
+        String id = getPropertyString(FormUtil.PROPERTY_ID);
+        if (id != null) {
+            String value = FormUtil.getElementPropertyValue(this, formData);
+            if (value != null) {
+                // set value into Properties and FormRowSet object
+                FormRow result = new FormRow();
+                result.setProperty(id, value);
+                rowSet = new FormRowSet();
+                rowSet.add(result);
+            }
+        }
+
+        return rowSet;
 	}
 
 	
 	public String getClassName() {
-		// TODO Auto-generated method stub
 		return this.getClass().getName();
 	}
 
 	public String getLabel() {
-		// TODO Auto-generated method stub
 		return this.getName();
 	}
 
 	public String getPropertyOptions() {
-		// TODO Auto-generated method stub
 		return AppUtil.readPluginResource(getClassName(), "properties/SubmitPlugin.json", null, true, "messages/SubmitPlugin");
 	}
 
 	public String getDescription() {
-		// TODO Auto-generated method stub
 		return "Submit Options Plugins";
 	}
 
 	public String getName() {
-		// TODO Auto-generated method stub
 		return "Submit Options Plugins";
 	}
 
 	public String getVersion() {
-		// TODO Auto-generated method stub
-		return "1.00";
+		return "1.0.0";
 	}
 	
 	@Override
 	public String renderTemplate(FormData arg0, Map arg1) {
-		// TODO Auto-generated method stub
 		return FormUtil.generateElementHtml(this, arg0, "SubmitPlugin.ftl", arg1);
 	}
 	
@@ -66,7 +78,6 @@ public class SubmitPlugin extends FormButton implements FormBuilderPaletteElemen
 	
 	
 	public String getFormBuilderCategory() {
-		// TODO Auto-generated method stub
 		return "Training";
 	}
 	
@@ -76,7 +87,6 @@ public class SubmitPlugin extends FormButton implements FormBuilderPaletteElemen
     }
 
 	public String getFormBuilderIcon() {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
