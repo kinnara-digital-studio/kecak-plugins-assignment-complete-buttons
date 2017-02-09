@@ -9,16 +9,21 @@ import org.joget.apps.form.model.FormBuilderPaletteElement;
 import org.joget.apps.form.model.FormButton;
 import org.joget.apps.form.model.FormData;
 import org.joget.apps.form.service.FormUtil;
+import org.joget.workflow.model.WorkflowAssignment;
+import org.joget.workflow.model.service.WorkflowManager;
 
 public class SubmitPlugin extends FormButton implements FormBuilderPaletteElement{
-
+	
+	
 	public FormData actionPerformed(Form form, FormData formData) {
 		// TODO Auto-generated method stub
 		AppService appService = (AppService) FormUtil.getApplicationContext().getBean("appService");
         FormData updatedFormData = appService.submitForm(form, formData, false);
+        
 		return updatedFormData;
 	}
 
+	
 	public String getClassName() {
 		// TODO Auto-generated method stub
 		return this.getClass().getName();
