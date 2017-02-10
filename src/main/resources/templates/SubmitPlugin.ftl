@@ -4,7 +4,7 @@
     <#list element.properties.options as option>
     <#if (element.properties.readonly! != 'true' && element.properties.readonlyLabel! != 'true') >
     	<label>
-    		<button type="submit" value="${option.value!}" grouping="${option.grouping!?html}">${option.label!}</button>
+    		<button id="${elementParamName}" name="${elementParamName}" type="submit" value="${option.value!}" grouping="${option.grouping!?html}">${option.label!}</button>
     	</label>
     </#if>
     </#list>
@@ -14,21 +14,28 @@
 
     <script>
 	    $(document).ready( function(){
-	        $("input#assignmentComplete").remove();
+	        $("input#assignmentComplete").hide();
 	        
 	    <#if (element.properties.controlField?? && element.properties.controlField! != "")>
 	    	var target = this;
-	    	var controlValues = getValues("${element.properties.controlField}");
-	    	$(target).find("button").each(function(){
-	                var option = $(this);
-	                var label = $(option).parent();
-	                if ($(option).attr("grouping") == "" || $.inArray($(option).attr("grouping"), controlValues) > -1) {
-	                    $(label).show();
-	                } else {
-	                    $(label).hide();
-	                }
-	            });
-	            
+	    	
+	    	$('body').off("change", '[name="${element.properties.controlField}"]', showHide);
+	    	$('body').on("change", '[name="${element.properties.controlField}"]', showHide);
+	        showHide();
+	        
+	        function showHide() {
+	        	var controlValues = getValues("${element.properties.controlField}");
+		    	$(target).find("button").each(function(){
+		                var option = $(this);
+		                var label = $(option).parent();
+		                if ($(option).attr("grouping") == "" || $.inArray($(option).attr("grouping"), controlValues) > -1) {
+		                    $(label).show();
+		                } else {
+		                    $(label).hide();
+		                }
+		            });
+	        };
+	        
 	       	function getValues(name) {
 		        //get enabled input field oni
 		        var el = $('[name='+name+']').filter("input[type=hidden]:not([disabled=true]), :enabled, [disabled=false]");
