@@ -69,6 +69,7 @@ public class SubmitPlugin extends AssignmentCompleteButton implements FormBuilde
 	
 	@Override
 	public String renderTemplate(FormData arg0, Map arg1) {
+		arg1.put("value", FormUtil.getElementPropertyValue(this, arg0));
 		return FormUtil.generateElementHtml(this, arg0, "SubmitPlugin.ftl", arg1);
 	}
 	

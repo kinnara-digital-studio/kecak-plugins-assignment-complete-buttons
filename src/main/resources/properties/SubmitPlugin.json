@@ -52,6 +52,20 @@
         type : 'textfield'
     },
     {
+        label : '@@submitPlugin.readOnlyLabel@@',
+        type : 'header'
+    },
+    {
+        name : 'readonly',
+        label : '@@submitPlugin.readOnlyLabel@@',
+        type : 'checkbox',
+        value : 'False',
+        options : [{
+            value : 'true',
+            label : ''
+        }]
+    },
+    {
         label : '@@submitPlugin.workflow@@',
         type : 'header'
     },
@@ -59,5 +73,15 @@
         name : 'workflowVariable',
         label : '@@submitPlugin.workflowVariable@@',
         type : 'textfield'
-    }]
+    },
+    {
+        label : '@@submitPlugin.confirmationLabel@@',
+        type : 'header'
+    },
+    {
+        name : 'confirmationMessage',
+        label : '@@submitPlugin.confirmationMsgLabel@@',
+        type : 'textfield'
+    }
+    ]
 }]

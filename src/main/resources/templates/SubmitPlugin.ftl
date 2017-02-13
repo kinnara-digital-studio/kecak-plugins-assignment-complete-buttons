@@ -1,18 +1,26 @@
 <div class="form-cell" ${elementMetaData}>
 	<label class="label">${element.properties.label} <span class="form-cell-validator">${decoration}</span><#if error??> <span class="form-error-message">${error}</span></#if></label>
     <div class="form-cell-value" id="${elementParamName!}${element.properties.elementUniqueKey!}">
-    <#list element.properties.options as option>
-	    <#if (element.properties.readonly! != 'true') >
-	    	<label style="display: none;">
-	    		<button id="${elementParamName}" name="${elementParamName}" type="submit" value="${option.value!}" grouping="${option.grouping!?html}">${option.label!}</button>
-	    	</label>
-	    </#if>
-    </#list>
+    
+	<#if (element.properties.readonly! != 'true') >
+	    <#list element.properties.options as option>
+		    	<label style="padding-bottom: 10px;">
+		    		<button id="${elementParamName}" name="${elementParamName}" class="${elementParamName!}${element.properties.elementUniqueKey!}" type="submit" value="${option.value!}" grouping="${option.grouping!?html}">${option.label!}</button>
+		    	</label>
+	    </#list>
+	<#else>
+		<label>
+			${value}
+		</label>
+	</#if>
     </div>
     
     <script>
 	    $(document).ready( function(){
-	        $("input#assignmentComplete").remove();
+	        
+	    <#if (element.properties.readonly! != 'true')>
+	    	$("input#assignmentComplete").remove();
+	    </#if>
 	        
 	    <#if (element.properties.controlField?? && element.properties.controlField! != "")>
 	    	var target = $(this).find('div#${elementParamName!}${element.properties.elementUniqueKey!}');
@@ -52,6 +60,11 @@
 		        return values;
 	    	}
     	</#if>
+			<#if (element.properties.confirmationMessage?? && element.properties.confirmationMessage! != "")>
+	    	$(".${elementParamName}${element.properties.elementUniqueKey!}").click(function() {
+	    		return confirm("${element.properties.confirmationMessage}");
+	    	});
+	    	</#if>
 	    });
     </script>
 </div>
