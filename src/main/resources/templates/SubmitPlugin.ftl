@@ -2,17 +2,20 @@
 	<label class="label">${element.properties.label} <span class="form-cell-validator">${decoration}</span><#if error??> <span class="form-error-message">${error}</span></#if></label>
     <div class="form-cell-value" id="${elementParamName!}${element.properties.elementUniqueKey!}">
     
-	<#if (element.properties.readonly! != 'true') >
-	    <#list element.properties.options as option>
-		    	<label style="padding-bottom: 10px;">
-		    		<button id="${elementParamName}" name="${elementParamName}" class="${elementParamName!}${element.properties.elementUniqueKey!}" type="submit" value="${option.value!}" grouping="${option.grouping!?html}">${option.label!}</button>
-		    	</label>
-	    </#list>
-	<#else>
-		<label>
-			${value}
-		</label>
-	</#if>
+	
+    <#list element.properties.options as option>
+	    <#if (element.properties.readonly! != 'true') >
+	    	<label style="padding-bottom: 10px;">
+	    		<button id="${elementParamName}" name="${elementParamName}" class="${elementParamName!}${element.properties.elementUniqueKey!}" type="submit" value="${option.value!}" grouping="${option.grouping!?html}">${option.label!}</button>
+	    	</label>
+		<#else>
+			<#if option.value! == value>
+			<label>
+				${option.label}
+			</label>
+			</#if>
+		</#if>
+    </#list>
     </div>
     
     <script>
