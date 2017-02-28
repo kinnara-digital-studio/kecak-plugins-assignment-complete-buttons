@@ -15,6 +15,7 @@ public class Activator implements BundleActivator {
 
         //Register plugin here
         registrationList.add(context.registerService(SubmitPlugin.class.getName(), new SubmitPlugin(), null));
+        registrationList.add(context.registerService(SelectBoxDataListFilterPlugin.class.getName(), new SelectBoxDataListFilterPlugin(), null));
     }
 
     public void stop(BundleContext context) {
