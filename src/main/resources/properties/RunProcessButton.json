@@ -1,0 +1,58 @@
+[{
+    title : '@@runProcessButton.editButtons@@',
+    properties : [{
+        name : 'id',
+        label : '@@runProcessButton.id@@',
+        type : 'textfield',
+        required : 'True',
+        regex_validation : '^[a-zA-Z0-9_]+$',
+        validation_message : '@@runProcessButton.invalidId@@'
+    }, {
+        name : 'label',
+        label : '@@runProcessButton.label@@',
+        type : 'textfield',
+        value : 'Submit Buttons'
+    }, {
+        name : 'processDefId',
+        label : '@@runProcessButton.processDefId@@',
+        type : 'selectbox',
+        required : 'true',
+        options_ajax : '[CONTEXT_PATH]/web/json/app[APP_PATH]/plugin/org.joget.apps.userview.lib.RunProcess/service?action=getOptions'
+    }, {
+        name : 'workflowVariables',
+        label : '@@runProcessButton.workflowVariables@@',
+        type : 'grid',
+        columns : [
+	        {
+	            key : 'variableName',
+	            label : '@@runProcessButton.variableName@@',
+	            required : 'true'
+	        }, {
+	            key : 'value',
+	            label : '@@runProcessButton.value@@'
+	        }
+        ]
+    }]
+}, {
+    title : '@@runProcessButton.advancedOptions@@',
+    properties : [{
+        label : '@@runProcessButton.readOnlyLabel@@',
+        type : 'header'
+    }, {
+        name : 'readonly',
+        label : '@@runProcessButton.readOnlyLabel@@',
+        type : 'checkbox',
+        value : 'False',
+        options : [{
+            value : 'true',
+            label : ''
+        }]
+    }, {
+        label : '@@runProcessButton.confirmationLabel@@',
+        type : 'header'
+    }, {
+        name : 'confirmationMessage',
+        label : '@@runProcessButton.confirmationMsgLabel@@',
+        type : 'textfield'
+    }]
+}]

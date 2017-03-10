@@ -1,8 +1,7 @@
-package com.kinnara.kecakplugins.submitbuttons;
+package com.kinnara.kecakplugins.buttons;
 
 import java.util.Map;
 
-import org.joget.apps.app.service.AppService;
 import org.joget.apps.app.service.AppUtil;
 import org.joget.apps.form.model.Form;
 import org.joget.apps.form.model.FormBuilderPaletteElement;
@@ -16,8 +15,8 @@ public class SubmitButtons extends AssignmentCompleteButton implements FormBuild
 	public FormData actionPerformed(Form form, FormData formData) {
 		formData = super.actionPerformed(form, formData);
 		
-		AppService appService = (AppService) FormUtil.getApplicationContext().getBean("appService");
-        formData = appService.submitForm(form, formData, false);
+//		AppService appService = (AppService) FormUtil.getApplicationContext().getBean("appService");
+//        formData = appService.submitForm(form, formData, false);
 		
 		return formData;
 	}
@@ -42,27 +41,31 @@ public class SubmitButtons extends AssignmentCompleteButton implements FormBuild
         return rowSet;
 	}
 
-	
+	@Override
 	public String getClassName() {
 		return this.getClass().getName();
 	}
 
+	@Override
 	public String getLabel() {
 		return this.getName();
 	}
 
 	public String getPropertyOptions() {
-		return AppUtil.readPluginResource(getClassName(), "properties/SubmitPlugin.json", null, true, "messages/SubmitPlugin");
+		return AppUtil.readPluginResource(getClassName(), "properties/SubmitButtons.json", null, true, "messages/SubmitButtons");
 	}
 
+	@Override
 	public String getDescription() {
-		return "Custom Submit Buttons";
+		return "Kecak Custom Submit Buttons";
 	}
 
+	@Override
 	public String getName() {
 		return "Kecak Submit Buttons";
 	}
 
+	@Override
 	public String getVersion() {
 		return "1.0.0";
 	}
@@ -70,7 +73,7 @@ public class SubmitButtons extends AssignmentCompleteButton implements FormBuild
 	@Override
 	public String renderTemplate(FormData arg0, Map arg1) {
 		arg1.put("value", FormUtil.getElementPropertyValue(this, arg0));
-		return FormUtil.generateElementHtml(this, arg0, "SubmitPlugin.ftl", arg1);
+		return FormUtil.generateElementHtml(this, arg0, "SubmitButtons.ftl", arg1);
 	}
 	
 	public int getFormBuilderPosition() {
@@ -79,7 +82,7 @@ public class SubmitButtons extends AssignmentCompleteButton implements FormBuild
 	
 	
 	public String getFormBuilderCategory() {
-		return "Training";
+		return "Kecak Enterprise";
 	}
 	
 	public String getFormBuilderTemplate() {

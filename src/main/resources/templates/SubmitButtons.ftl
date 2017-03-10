@@ -2,7 +2,6 @@
 	<label class="label">${element.properties.label} <span class="form-cell-validator">${decoration}</span><#if error??> <span class="form-error-message">${error}</span></#if></label>
     <div class="form-cell-value" id="${elementParamName!}${element.properties.elementUniqueKey!}">
     
-	
     <#list element.properties.options as option>
 	    <#if (element.properties.readonly! != 'true') >
 	    	<label style="padding-bottom: 10px;">
@@ -22,7 +21,8 @@
 	    $(document).ready( function(){
 	        
 	    <#if (element.properties.readonly! != 'true')>
-	    	$("input#assignmentComplete").remove();
+	    	//$("input#assignmentComplete").remove();
+	    	$("div#section-actions").remove();
 	    </#if>
 	        
 	    <#if (element.properties.controlField?? && element.properties.controlField! != "")>

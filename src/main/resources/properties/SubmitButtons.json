@@ -12,7 +12,7 @@
         name : 'label',
         label : '@@submitPlugin.label@@',
         type : 'textfield',
-        value : 'Radio'
+        value : 'Submit Buttons'
     },
     {
         name : 'options',
@@ -29,6 +29,25 @@
         {
             key : 'grouping',
             label : '@@submitPlugin.grouping@@'
+        },
+        {
+        	key : 'style',
+        	label : '@@submitPlugin.style@@',
+        	options : [
+        		{
+        			value : 'default',
+        			label : 'Default'
+        		}, {
+        			value : 'success',
+        			label : 'Success'
+        		}, {
+        			value : 'info',
+        			label : 'Info'
+        		}, {
+        			value : 'danger',
+        			label : 'Danger'
+        		}
+        	]
         }]
     }]
 },
