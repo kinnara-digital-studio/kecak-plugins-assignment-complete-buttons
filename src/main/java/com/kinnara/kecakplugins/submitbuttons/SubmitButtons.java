@@ -1,4 +1,4 @@
-package com.kecakPlugin.submitPlugin;
+package com.kinnara.kecakplugins.submitbuttons;
 
 import java.util.Map;
 
@@ -12,7 +12,7 @@ import org.joget.apps.form.model.FormRowSet;
 import org.joget.apps.form.service.FormUtil;
 import org.joget.apps.workflow.lib.AssignmentCompleteButton;
 
-public class SubmitPlugin extends AssignmentCompleteButton implements FormBuilderPaletteElement{
+public class SubmitButtons extends AssignmentCompleteButton implements FormBuilderPaletteElement{
 	public FormData actionPerformed(Form form, FormData formData) {
 		formData = super.actionPerformed(form, formData);
 		
@@ -56,11 +56,11 @@ public class SubmitPlugin extends AssignmentCompleteButton implements FormBuilde
 	}
 
 	public String getDescription() {
-		return "Submit Options Plugins";
+		return "Custom Submit Buttons";
 	}
 
 	public String getName() {
-		return "Submit Options Plugins";
+		return "Kecak Submit Buttons";
 	}
 
 	public String getVersion() {
@@ -74,7 +74,7 @@ public class SubmitPlugin extends AssignmentCompleteButton implements FormBuilde
 	}
 	
 	public int getFormBuilderPosition() {
-	    return 1;
+	    return 100;
 	}
 	
 	
