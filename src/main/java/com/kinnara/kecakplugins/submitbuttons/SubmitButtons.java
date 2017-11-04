@@ -78,7 +78,7 @@ public class SubmitButtons extends AssignmentCompleteButton implements FormBuild
     }
 
     public String getFormBuilderCategory() {
-        return "Kecak";
+        return "Kecak Enterprise";
     }
 
     public String getFormBuilderTemplate() {

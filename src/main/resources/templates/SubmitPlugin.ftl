@@ -65,7 +65,11 @@
     	</#if>
 			<#if (element.properties.confirmationMessage?? && element.properties.confirmationMessage! != "")>
 	    	$(".${elementParamName}${element.properties.elementUniqueKey!}").click(function() {
-	    		return confirm("${element.properties.confirmationMessage}");
+	    		var value = this.value;
+	    		<#if element.properties.autofill?? && element.properties.autofill == "true">
+	    		$("#${element.properties.autofillField}").val(value);
+	    		</#if>
+	    		return confirm(`${element.properties.confirmationMessage}`);
 	    	});
 	    	</#if>
 	    });
