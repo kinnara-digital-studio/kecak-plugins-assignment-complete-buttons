@@ -15,10 +15,7 @@ import org.joget.apps.workflow.lib.AssignmentCompleteButton;
 public class SubmitButtons extends AssignmentCompleteButton implements FormBuilderPaletteElement {
 
     public FormData actionPerformed(Form form, FormData formData) {
-        formData = super.actionPerformed(form, formData);
-
-        AppService appService = (AppService) FormUtil.getApplicationContext().getBean("appService");
-        formData = appService.submitForm(form, formData, false);
+        formData.addFormResult("assignmentComplete", "true");
 
         return formData;
     }
