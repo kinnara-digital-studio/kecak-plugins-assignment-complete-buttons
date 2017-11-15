@@ -59,6 +59,13 @@
         type : 'header'
     },
     {
+        name : 'validator',
+        label : '@@submitPlugin.validator@@',
+        type : 'elementselect',
+        options_ajax : '[CONTEXT_PATH]/web/property/json/getElements?classname=org.joget.apps.form.model.FormValidator',
+        url : '[CONTEXT_PATH]/web/property/json[APP_PATH]/getPropertyOptions'
+    },
+    {
         name : 'controlField',
         label : '@@submitPlugin.controlField@@',
         type : 'textfield'

@@ -16,6 +16,7 @@ import org.joget.commons.util.LogUtil;
 import org.joget.workflow.model.WorkflowAssignment;
 import org.joget.workflow.model.WorkflowProcessResult;
 import org.joget.workflow.model.service.WorkflowManager;
+import org.springframework.beans.factory.support.GenericTypeAwareAutowireCandidateResolver;
 import org.springframework.context.ApplicationContext;
 
 public class RunProcessButton extends AssignmentWithdrawButton implements FormBuilderPaletteElement{
@@ -69,7 +70,7 @@ public class RunProcessButton extends AssignmentWithdrawButton implements FormBu
 	
 	@Override
 	public String getDescription() {
-		return "Kecak Run Process Buttons";
+		return "Kecak Run Process Buttons. Artifact ID : " + getClass().getPackage().getImplementationTitle();
 	}
 
 	@Override
@@ -79,11 +80,11 @@ public class RunProcessButton extends AssignmentWithdrawButton implements FormBu
 
 	@Override
 	public String getVersion() {
-		return "1.0.0";
+		return getClass().getPackage().getImplementationVersion();
 	}
 
 	public String getFormBuilderCategory() {
-		return "Kecak Enterprise";
+		return "Kecak";
 	}
 
 	public int getFormBuilderPosition() {
