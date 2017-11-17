@@ -19,6 +19,10 @@ import org.joget.workflow.model.service.WorkflowManager;
 import org.springframework.beans.factory.support.GenericTypeAwareAutowireCandidateResolver;
 import org.springframework.context.ApplicationContext;
 
+/**
+ * Consider creating its own project
+ */
+@Deprecated
 public class RunProcessButton extends AssignmentWithdrawButton implements FormBuilderPaletteElement{
 	@Override
 	public FormData actionPerformed(Form form, FormData formData) {
