@@ -100,7 +100,26 @@
     {
         name : 'confirmationMessage',
         label : '@@submitPlugin.confirmationMsgLabel@@',
-        type : 'textfield'
-    }
-    ]
+        type : 'textfield',
+        description: 'Use ${value} to use the button value inside the confirmation message'
+    },
+    {
+    	label : '@@submitPlugin.autofill@@',
+    	type : 'header',
+    },
+    {
+    	name : 'autofill',
+    	label : '@@submitPlugin.autofill.checkbox@@',
+    	type : 'checkbox',
+    	value : 'false',
+    	options : [{
+    		value : 'true',
+    		label : ''
+    	}]
+    },
+    {
+    	name : 'autofillField',
+    	label : '@@submitPlugin.autofill.field@@',
+    	type : 'textfield'
+    }]
 }]

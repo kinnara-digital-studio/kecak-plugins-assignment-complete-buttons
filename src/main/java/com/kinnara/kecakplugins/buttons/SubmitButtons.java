@@ -1,28 +1,23 @@
 package com.kinnara.kecakplugins.buttons;
 
-import java.util.Map;
-
 import org.joget.apps.app.service.AppUtil;
-import org.joget.apps.form.model.Form;
-import org.joget.apps.form.model.FormBuilderPaletteElement;
-import org.joget.apps.form.model.FormData;
-import org.joget.apps.form.model.FormRow;
-import org.joget.apps.form.model.FormRowSet;
+import org.joget.apps.form.model.*;
 import org.joget.apps.form.service.FormUtil;
 import org.joget.apps.workflow.lib.AssignmentCompleteButton;
 
-public class SubmitButtons extends AssignmentCompleteButton implements FormBuilderPaletteElement{
-	public FormData actionPerformed(Form form, FormData formData) {
-		formData = super.actionPerformed(form, formData);
-		
-//		AppService appService = (AppService) FormUtil.getApplicationContext().getBean("appService");
-//        formData = appService.submitForm(form, formData, false);
-		
-		return formData;
-	}
-	
-	@Override
-	public FormRowSet formatData(FormData formData) {
+import java.util.Map;
+
+public class SubmitButtons extends AssignmentCompleteButton implements FormBuilderPaletteElement {
+
+    public FormData actionPerformed(Form form, FormData formData) {
+        formData = super.actionPerformed(form, formData);
+        formData.addFormResult("assignmentComplete", "true");
+
+        return formData;
+    }
+
+    @Override
+    public FormRowSet formatData(FormData formData) {
         FormRowSet rowSet = null;
 
         // get value
@@ -79,19 +74,19 @@ public class SubmitButtons extends AssignmentCompleteButton implements FormBuild
 	public int getFormBuilderPosition() {
 	    return 100;
 	}
-	
-	
-	public String getFormBuilderCategory() {
+
+    @Override
+    public String getFormBuilderIcon() {
+        return null;
+    }
+
+
+    public String getFormBuilderCategory() {
 		return "Kecak";
 	}
 	
 	public String getFormBuilderTemplate() {
-		return "<label><button type='submit' value='Submit' >Approve</button> </label> "
-				+ "<label><button type='submit' value='Reject'>Reject</button> </label>";
+        return "<label><button type='submit' value='Submit' >Approve</button> </label> "
+                + "<label><button type='submit' value='Reject'>Reject</button> </label>";
     }
-
-	public String getFormBuilderIcon() {
-		return null;
-	}
-
 }

@@ -63,11 +63,20 @@
 		        return values;
 	    	}
     	</#if>
-			<#if (element.properties.confirmationMessage?? && element.properties.confirmationMessage! != "")>
+			
 	    	$(".${elementParamName}${element.properties.elementUniqueKey!}").click(function() {
-	    		return confirm("${element.properties.confirmationMessage}");
+	    		var label = $(this).text();
+	    		var value = this.value;
+	    		<#if element.properties.autofill?? && element.properties.autofill == "true">
+	    		$("#${element.properties.autofillField}").val(value);
+	    		</#if>
+	    		<#if (element.properties.confirmationMessage?? && element.properties.confirmationMessage! != "")>
+	    			return confirm(`${element.properties.confirmationMessage}`);
+    			<#else>
+    				return true;
+	    		</#if>
 	    	});
-	    	</#if>
+	    	
 	    });
     </script>
 </div>
