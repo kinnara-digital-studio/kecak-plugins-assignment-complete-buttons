@@ -4,21 +4,36 @@ import org.joget.apps.app.service.AppUtil;
 import org.joget.apps.form.model.Form;
 import org.joget.apps.form.model.FormData;
 import org.joget.apps.form.service.FormUtil;
+import org.joget.apps.userview.model.UserviewPermission;
 import org.joget.apps.workflow.lib.AssignmentCompleteButton;
+import org.joget.commons.util.LogUtil;
+import org.joget.directory.model.service.DirectoryManager;
+import org.joget.plugin.base.PluginManager;
 import org.joget.workflow.model.service.WorkflowManager;
+import org.joget.workflow.util.WorkflowUtil;
 
+import java.util.Arrays;
 import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Stream;
 
 public class ActionCompleteButton extends AssignmentCompleteButton {
     @Override
-    public FormData actionPerformed(Form form, FormData formData) {
+    public FormData actionPerformed(Form form, final FormData formData) {
         WorkflowManager workflowManager = (WorkflowManager) AppUtil.getApplicationContext().getBean("workflowManager");
         // get value
         String id = getPropertyString(FormUtil.PROPERTY_ID);
         if (id != null) {
             String value = FormUtil.getElementPropertyValue(this, formData);
             if (value != null) {
-                workflowManager.activityVariable(formData.getActivityId(), getPropertyString("workflowVariable"),value);
+                Stream.of(getProperty("options"))
+                        .filter(Objects::nonNull)
+                        .flatMap(o -> Arrays.stream((Object[])o))
+                        .map(o -> (Map<String, String>)o)
+                        .filter(m -> value.equalsIgnoreCase(m.get("value")) && "danger".equalsIgnoreCase(m.get("style")))
+                        .forEach(v -> formData.setDoValidation(false));
+
+                workflowManager.activityVariable(formData.getActivityId(), getPropertyString("workflowVariable"), value);
             }
         }
         return super.actionPerformed(form, formData);
@@ -35,7 +50,7 @@ public class ActionCompleteButton extends AssignmentCompleteButton {
     }
 
     public String getPropertyOptions() {
-        return AppUtil.readPluginResource(getClassName(), "properties/ActionCompleteButton.json", null, true, "messages/SubmitButtons");
+        return AppUtil.readPluginResource(getClassName(), "properties/ActionCompleteButton.json", null, true, "messages/ActionCompleteButton");
     }
 
     @Override
@@ -55,6 +70,43 @@ public class ActionCompleteButton extends AssignmentCompleteButton {
 
     @Override
     public String renderTemplate(FormData formData, Map properties) {
+        Stream.of(getProperty("options"))
+                .filter(Objects::nonNull)
+                .flatMap(o -> Arrays.stream((Object[])o))
+                .map(o -> (Map<String, String>)o)
+                .forEach(m -> {
+                    UserviewPermission permission = getPermissionObject(m.get("permissionGroup"), formData);
+                    if(permission != null) {
+                        m.put("hasPermission", String.valueOf(permission.isAuthorize()));
+                    } else {
+                        LogUtil.warn(getClassName(), "Error generating permission [" + m.get("permissionGroup") + "]");
+                        m.put("hasPermission", String.valueOf(true));
+                    }
+                });
+
         return FormUtil.generateElementHtml(this, formData, "ActionCompleteButton.ftl", properties);
+    }
+
+    private UserviewPermission getPermissionObject(String permissionPropertyName, FormData formData) {
+        DirectoryManager directoryManager = (DirectoryManager) AppUtil.getApplicationContext().getBean("directoryManager");
+        PluginManager pluginManager = (PluginManager)AppUtil.getApplicationContext().getBean("pluginManager");
+
+        if(permissionPropertyName == null || permissionPropertyName.isEmpty())
+            return null;
+
+        Map<String, Object> propertyPermission = (Map<String, Object>)getProperty(permissionPropertyName);
+        String className = (String)propertyPermission.get("className");
+        Map<String, Object> properties = (Map<String, Object>)propertyPermission.get("properties");
+
+        UserviewPermission permission = (UserviewPermission) pluginManager.getPlugin(className);
+        if(permission != null) {
+            if(properties != null)
+                permission.setProperties(properties);
+
+            permission.setFormData(formData);
+            permission.setCurrentUser(directoryManager.getUserByUsername(WorkflowUtil.getCurrentUsername()));
+        }
+
+        return permission;
     }
 }

@@ -1,11 +1,11 @@
-<div class="form-cell" ${elementMetaData}>
-    <#if element.properties.readonly! != 'true'>
-        <div class="form-cell-value" id="${elementParamName!}${element.properties.elementUniqueKey!}">
-            <#list element.properties.options as option>
+<#if element.properties.readonly! != 'true'>
+    <#list element.properties.options as option>
+        <div class="form-cell" ${elementMetaData}>
+            <#if option.hasPermission! == 'true'>
                 <label style="padding-bottom: 10px;">
-                    <button id="${elementParamName}" name="${elementParamName}" class="${elementParamName!}${element.properties.elementUniqueKey!}" type="submit" value="${option.value!}" grouping="${option.grouping!?html}">${option.label!}</button>
+                    <button id="${elementParamName}" name="${elementParamName}" class="form-button" type="submit" value="${option.value!}" grouping="${option.grouping!?html}">${option.label!}</button>
                 </label>
-            </#list>
+            </#if>
         </div>
-    </#if>
-</div>
+    </#list>
+</#if>

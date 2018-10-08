@@ -16,8 +16,26 @@
             label : '@@submitPlugin.label@@'
           },
           {
-            key : 'grouping',
-            label : '@@submitPlugin.grouping@@'
+            key : 'permissionGroup',
+            label : '@@submitPlugin.permissionGroup@@',
+            options : [
+              {
+                value : '',
+                label : ''
+              },
+              {
+                value : 'permission1',
+                label : '@@submitPlugin.permission1@@'
+              },
+              {
+                value : 'permission2',
+                label : '@@submitPlugin.permission2@@'
+              },
+              {
+                value : 'permission3',
+                label : '@@submitPlugin.permission3@@'
+              }
+            ]
           },
           {
             key : 'style',
@@ -44,6 +62,32 @@
         name : 'workflowVariable',
         label : '@@submitPlugin.workflowVariable@@',
         type : 'textfield'
+      }
+    ]
+  },
+  {
+    title : '@@submitPlugin.permissionGroup@@',
+    properties : [
+      {
+        name : 'permission1',
+        label : '@@submitPlugin.permission1@@',
+        type : 'elementselect',
+        options_ajax : '[CONTEXT_PATH]/web/property/json/getElements?classname=org.joget.apps.userview.model.UserviewPermission',
+        url : '[CONTEXT_PATH]/web/property/json[APP_PATH]/getPropertyOptions'
+      },
+      {
+        name : 'permission2',
+        label : '@@submitPlugin.permission2@@',
+        type : 'elementselect',
+        options_ajax : '[CONTEXT_PATH]/web/property/json/getElements?classname=org.joget.apps.userview.model.UserviewPermission',
+        url : '[CONTEXT_PATH]/web/property/json[APP_PATH]/getPropertyOptions'
+      },
+      {
+        name : 'permission3',
+        label : '@@submitPlugin.permission3@@',
+        type : 'elementselect',
+        options_ajax : '[CONTEXT_PATH]/web/property/json/getElements?classname=org.joget.apps.userview.model.UserviewPermission',
+        url : '[CONTEXT_PATH]/web/property/json[APP_PATH]/getPropertyOptions'
       }
     ]
   }
