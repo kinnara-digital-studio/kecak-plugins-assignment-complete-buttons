@@ -13,7 +13,8 @@
           },
           {
             key : 'label',
-            label : '@@submitPlugin.label@@'
+            label : '@@submitPlugin.label@@',
+            required : 'true'
           },
           {
             key : 'permissionGroup',
@@ -53,6 +54,20 @@
               }, {
                 value : 'danger',
                 label : 'Danger'
+              }
+            ]
+          },
+          {
+            key : 'ignoreValidation',
+            label : '@@submitPlugin.ignoreValidation@@',
+            options : [
+              {
+                value : 'false',
+                label : 'No'
+              },
+              {
+                value : 'true',
+                label : 'Yes'
               }
             ]
           }

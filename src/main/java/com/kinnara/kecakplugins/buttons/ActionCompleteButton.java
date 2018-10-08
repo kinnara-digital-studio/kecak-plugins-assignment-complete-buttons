@@ -30,7 +30,7 @@ public class ActionCompleteButton extends AssignmentCompleteButton {
                         .filter(Objects::nonNull)
                         .flatMap(o -> Arrays.stream((Object[])o))
                         .map(o -> (Map<String, String>)o)
-                        .filter(m -> value.equalsIgnoreCase(m.get("value")) && "danger".equalsIgnoreCase(m.get("style")))
+                        .filter(m -> value.equalsIgnoreCase(m.get("value")) && "true".equalsIgnoreCase(m.get("ignoreValidation")))
                         .forEach(v -> formData.setDoValidation(false));
 
                 workflowManager.activityVariable(formData.getActivityId(), getPropertyString("workflowVariable"), value);
