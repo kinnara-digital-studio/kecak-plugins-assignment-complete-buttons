@@ -52,7 +52,7 @@ public class SubmitButtons extends AssignmentCompleteButton implements FormBuild
 
 	@Override
 	public String getDescription() {
-		return "Kecak Custom Submit Buttons. Artifact ID : " + getClass().getPackage().getImplementationTitle();
+		return getClass().getPackage().getImplementationTitle();
 	}
 
 	@Override
@@ -70,7 +70,7 @@ public class SubmitButtons extends AssignmentCompleteButton implements FormBuild
 		arg1.put("value", FormUtil.getElementPropertyValue(this, arg0));
 		return FormUtil.generateElementHtml(this, arg0, "SubmitButtons.ftl", arg1);
 	}
-	
+
 	public int getFormBuilderPosition() {
 	    return 100;
 	}
@@ -84,7 +84,7 @@ public class SubmitButtons extends AssignmentCompleteButton implements FormBuild
     public String getFormBuilderCategory() {
 		return "Kecak";
 	}
-	
+
 	public String getFormBuilderTemplate() {
         return "<label><button type='submit' value='Submit' >Approve</button> </label> "
                 + "<label><button type='submit' value='Reject'>Reject</button> </label>";

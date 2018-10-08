@@ -1,0 +1,50 @@
+[
+  {
+    title : '@@submitPlugin.editButtons@@',
+    properties : [
+      {
+        name : 'options',
+        label : '@@submitPlugin.options@@',
+        type : 'grid',
+        columns : [
+          {
+            key : 'value',
+            label : '@@submitPlugin.value@@'
+          },
+          {
+            key : 'label',
+            label : '@@submitPlugin.label@@'
+          },
+          {
+            key : 'grouping',
+            label : '@@submitPlugin.grouping@@'
+          },
+          {
+            key : 'style',
+            label : '@@submitPlugin.style@@',
+            options : [
+              {
+                value : 'default',
+                label : 'Default'
+              }, {
+                value : 'success',
+                label : 'Success'
+              }, {
+                value : 'info',
+                label : 'Info'
+              }, {
+                value : 'danger',
+                label : 'Danger'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        name : 'workflowVariable',
+        label : '@@submitPlugin.workflowVariable@@',
+        type : 'textfield'
+      }
+    ]
+  }
+]
