@@ -26,12 +26,18 @@ public class ActionCompleteButton extends AssignmentCompleteButton {
         if (id != null) {
             String value = FormUtil.getElementPropertyValue(this, formData);
             if (value != null) {
-                Stream.of(getProperty("options"))
+                formData.setDoValidation(Stream.of(getProperty("options"))
                         .filter(Objects::nonNull)
                         .flatMap(o -> Arrays.stream((Object[])o))
                         .map(o -> (Map<String, String>)o)
-                        .filter(m -> value.equalsIgnoreCase(m.get("value")) && "true".equalsIgnoreCase(m.get("ignoreValidation")))
-                        .forEach(v -> formData.setDoValidation(false));
+                        .noneMatch(m -> value.equalsIgnoreCase(m.get("value")) && "true".equalsIgnoreCase(m.get("ignoreValidation"))));
+
+//                Stream.of(getProperty("options"))
+//                        .filter(Objects::nonNull)
+//                        .flatMap(o -> Arrays.stream((Object[])o))
+//                        .map(o -> (Map<String, String>)o)
+//                        .filter(m -> value.equalsIgnoreCase(m.get("value")) && "true".equalsIgnoreCase(m.get("ignoreValidation")))
+//                        .forEach(v -> formData.setDoValidation(false));
 
                 workflowManager.activityVariable(formData.getActivityId(), getPropertyString("workflowVariable"), value);
             }

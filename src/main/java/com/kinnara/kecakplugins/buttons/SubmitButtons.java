@@ -58,7 +58,7 @@ public class SubmitButtons extends AssignmentCompleteButton implements FormBuild
 
 	@Override
 	public String getName() {
-		return "Submit Buttons";
+		return "Submit Buttons (DEPRECATED)";
 	}
 
 	@Override
