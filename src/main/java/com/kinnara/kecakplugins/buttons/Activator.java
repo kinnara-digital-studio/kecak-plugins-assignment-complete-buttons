@@ -12,7 +12,7 @@ public class Activator implements BundleActivator {
     protected Collection<ServiceRegistration> registrationList;
 
     public void start(BundleContext context) {
-        registrationList = new ArrayList<ServiceRegistration>();
+        registrationList = new ArrayList<>();
 
         //Register plugin here
         registrationList.add(context.registerService(SubmitButtons.class.getName(), new SubmitButtons(), null));

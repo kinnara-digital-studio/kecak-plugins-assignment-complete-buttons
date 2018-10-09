@@ -7,6 +7,7 @@ import org.joget.apps.workflow.lib.AssignmentCompleteButton;
 
 import java.util.Map;
 
+@Deprecated
 public class SubmitButtons extends AssignmentCompleteButton implements FormBuilderPaletteElement {
 
     public FormData actionPerformed(Form form, FormData formData) {
@@ -52,7 +53,7 @@ public class SubmitButtons extends AssignmentCompleteButton implements FormBuild
 
 	@Override
 	public String getDescription() {
-		return getClass().getPackage().getImplementationTitle();
+		return "DEPRECATED; " + getClass().getPackage().getImplementationTitle();
 	}
 
 	@Override
