@@ -1,4 +1,4 @@
-package com.kinnara.kecakplugins.buttons;
+package com.kinnara.kecakplugins.assignmentcompletebuttons;
 
 import java.util.ArrayList;
 import java.util.Collection;

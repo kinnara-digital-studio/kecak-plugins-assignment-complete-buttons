@@ -1,4 +1,4 @@
-package com.kinnara.kecakplugins.buttons;
+package com.kinnara.kecakplugins.assignmentcompletebuttons;
 
 import org.joget.apps.app.service.AppUtil;
 import org.joget.apps.form.model.*;
