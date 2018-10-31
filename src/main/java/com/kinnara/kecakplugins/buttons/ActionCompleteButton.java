@@ -88,8 +88,20 @@ public class ActionCompleteButton extends AssignmentCompleteButton {
                         LogUtil.warn(getClassName(), "Error generating permission [" + m.get("permissionGroup") + "]");
                         m.put("hasPermission", String.valueOf(true));
                     }
+                    
+                    String classStyle = "";
+                    String style = m.get("style");
+                    if(style.equals("success")) {
+                    	classStyle = "btn btn-small btn-success";
+                    }else if(style.equals("info")) {
+                    	classStyle = "btn btn-info btn-small";
+                    }else if(style.equals("danger")) {
+                    	classStyle = "btn btn-small btn-danger";
+                    }
+                    m.put("classStyle", classStyle);
                 });
-
+        
+        
         return FormUtil.generateElementHtml(this, formData, "ActionCompleteButton.ftl", properties);
     }
 
