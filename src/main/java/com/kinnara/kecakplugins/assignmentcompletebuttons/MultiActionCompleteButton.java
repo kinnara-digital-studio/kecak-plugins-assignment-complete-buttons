@@ -17,7 +17,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Stream;
 
-public class ActionCompleteButton extends AssignmentCompleteButton {
+public class MultiActionCompleteButton extends AssignmentCompleteButton {
     @Override
     public FormData actionPerformed(Form form, final FormData formData) {
         WorkflowManager workflowManager = (WorkflowManager) AppUtil.getApplicationContext().getBean("workflowManager");
@@ -56,7 +56,7 @@ public class ActionCompleteButton extends AssignmentCompleteButton {
     }
 
     public String getPropertyOptions() {
-        return AppUtil.readPluginResource(getClassName(), "properties/ActionCompleteButton.json", null, true, "messages/ActionCompleteButton");
+        return AppUtil.readPluginResource(getClassName(), "properties/MultiActionCompleteButton.json", null, true, "messages/MultiActionCompleteButton");
     }
 
     @Override
@@ -66,7 +66,7 @@ public class ActionCompleteButton extends AssignmentCompleteButton {
 
     @Override
     public String getName() {
-        return "Action Complete Button";
+        return "Multi Action Complete Button";
     }
 
     @Override
@@ -90,19 +90,19 @@ public class ActionCompleteButton extends AssignmentCompleteButton {
                     }
                     
                     String classStyle = "";
-                    String style = m.get("style");
-                    if(style.equals("success")) {
+                    String style = m.get("actionType");
+                    if(style.equalsIgnoreCase("complete")) {
                     	classStyle = "btn btn-small btn-success";
-                    }else if(style.equals("info")) {
+                    }else if(style.equals("revise")) {
                     	classStyle = "btn btn-info btn-small";
-                    }else if(style.equals("danger")) {
+                    }else if(style.equals("reject")) {
                     	classStyle = "btn btn-small btn-danger";
                     }
                     m.put("classStyle", classStyle);
                 });
         
         
-        return FormUtil.generateElementHtml(this, formData, "ActionCompleteButton.ftl", properties);
+        return FormUtil.generateElementHtml(this, formData, "MultiActionCompleteButton.ftl", properties);
     }
 
     private UserviewPermission getPermissionObject(String permissionPropertyName, FormData formData) {

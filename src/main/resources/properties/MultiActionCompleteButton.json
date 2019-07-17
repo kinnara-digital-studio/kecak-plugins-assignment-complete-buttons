@@ -39,21 +39,22 @@
             ]
           },
           {
-            key : 'style',
-            label : '@@submitPlugin.style@@',
+            key : 'actionType',
+            label : '@@submitPlugin.actionType@@',
+            value :'common',
             options : [
               {
-                value : 'default',
-                label : 'Default'
+                value : 'complete',
+                label : 'Complete'
               }, {
-                value : 'success',
-                label : 'Success'
+                value : 'revise',
+                label : 'Revise'
               }, {
-                value : 'info',
-                label : 'Info'
+                value : 'reject',
+                label : 'Reject'
               }, {
-                value : 'danger',
-                label : 'Danger'
+                value : 'common',
+                label : 'Common'
               }
             ]
           },

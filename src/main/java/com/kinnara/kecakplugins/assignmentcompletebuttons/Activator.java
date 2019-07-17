@@ -15,8 +15,8 @@ public class Activator implements BundleActivator {
         registrationList = new ArrayList<>();
 
         //Register plugin here
-        registrationList.add(context.registerService(SubmitButtons.class.getName(), new SubmitButtons(), null));
-        registrationList.add(context.registerService(ActionCompleteButton.class.getName(), new ActionCompleteButton(), null));
+//        registrationList.add(context.registerService(SubmitButtons.class.getName(), new SubmitButtons(), null));
+        registrationList.add(context.registerService(MultiActionCompleteButton.class.getName(), new MultiActionCompleteButton(), null));
     }
 
     public void stop(BundleContext context) {
