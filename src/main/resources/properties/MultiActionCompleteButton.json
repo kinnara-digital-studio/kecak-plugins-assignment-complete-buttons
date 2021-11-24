@@ -71,6 +71,10 @@
                 label : 'Yes'
               }
             ]
+          },
+          {
+            key : 'confirmationMessage',
+            label : '@@submitPlugin.confirmationMessage@@'
           }
         ]
       },
