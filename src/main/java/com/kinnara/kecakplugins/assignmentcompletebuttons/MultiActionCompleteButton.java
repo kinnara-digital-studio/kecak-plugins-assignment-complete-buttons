@@ -6,6 +6,7 @@ import org.joget.apps.app.model.Message;
 import org.joget.apps.app.service.AppUtil;
 import org.joget.apps.form.model.Form;
 import org.joget.apps.form.model.FormData;
+import org.joget.apps.form.model.FormPermission;
 import org.joget.apps.form.service.FormUtil;
 import org.joget.apps.userview.model.UserviewPermission;
 import org.joget.apps.workflow.lib.AssignmentCompleteButton;
@@ -30,18 +31,12 @@ public class MultiActionCompleteButton extends AssignmentCompleteButton {
 		if (id != null) {
 			String value = FormUtil.getElementPropertyValue(this, formData);
 			if (value != null) {
-				formData.setDoValidation(Stream.of(getProperty("options"))
+				final boolean isDoValidation = Stream.of(getProperty("options"))
 						.filter(Objects::nonNull)
 						.flatMap(o -> Arrays.stream((Object[])o))
 						.map(o -> (Map<String, String>)o)
-						.noneMatch(m -> value.equalsIgnoreCase(m.get("value")) && "true".equalsIgnoreCase(m.get("ignoreValidation"))));
-
-				//                Stream.of(getProperty("options"))
-				//                        .filter(Objects::nonNull)
-				//                        .flatMap(o -> Arrays.stream((Object[])o))
-				//                        .map(o -> (Map<String, String>)o)
-				//                        .filter(m -> value.equalsIgnoreCase(m.get("value")) && "true".equalsIgnoreCase(m.get("ignoreValidation")))
-				//                        .forEach(v -> formData.setDoValidation(false));
+						.noneMatch(m -> value.equalsIgnoreCase(m.get("value")) && "true".equalsIgnoreCase(m.get("ignoreValidation")));
+				formData.setDoValidation(isDoValidation);
 
 				workflowManager.activityVariable(formData.getActivityId(), getPropertyString("workflowVariable"), value);
 			}
@@ -94,14 +89,17 @@ public class MultiActionCompleteButton extends AssignmentCompleteButton {
 			if(properties != null)
 				permission.setProperties(properties);
 
-			permission.setFormData(formData);
+			if(permission instanceof FormPermission) {
+				((FormPermission) permission).setFormData(formData);
+			}
+
 			permission.setCurrentUser(directoryManager.getUserByUsername(WorkflowUtil.getCurrentUsername()));
 		}
 
 		return permission;
 	}
 
-	private String renderTemplate(String template,FormData formData, Map properties) {
+	protected String renderTemplate(String template,FormData formData, Map properties) {
 		AppDefinition appDef = (AppDefinition) getProperty("appDefinition");
 		ApplicationContext appContext = AppUtil.getApplicationContext();
         MessageDao messageDao = (MessageDao) appContext.getBean("messageDao");
