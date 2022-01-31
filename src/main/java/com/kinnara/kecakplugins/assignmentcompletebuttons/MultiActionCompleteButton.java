@@ -113,7 +113,7 @@ public class MultiActionCompleteButton extends AssignmentCompleteButton {
                         .map(UserviewPermission::isAuthorize)
                         .orElse(true))
 
-                .map(m -> {
+                .peek(m -> {
                     final String style = m.get("actionType");
 
                     final String classStyle;
@@ -134,8 +134,6 @@ public class MultiActionCompleteButton extends AssignmentCompleteButton {
                             m.put("confirmationMessage", message.getMessage());
                         }
                     }
-
-                    return m;
                 })
                 .collect(Collectors.toList());
 

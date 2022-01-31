@@ -1,113 +1,147 @@
 [
   {
-    title : '@@submitPlugin.editButtons@@',
-    properties : [
+    "title" : "@@submitPlugin.editButtons@@",
+    "properties" : [
       {
-        name : 'options',
-        label : '@@submitPlugin.options@@',
-        type : 'grid',
-        columns : [
+        "name" : "options",
+        "label" : "@@submitPlugin.options@@",
+        "type" : "grid",
+        "columns" : [
           {
-            key : 'value',
-            label : '@@submitPlugin.value@@'
+            "key" : "value",
+            "label" : "@@submitPlugin.value@@"
           },
           {
-            key : 'label',
-            label : '@@submitPlugin.label@@',
-            required : 'true'
+            "key" : "label",
+            "label" : "@@submitPlugin.label@@",
+            "required" : "true"
           },
           {
-            key : 'permissionGroup',
-            label : '@@submitPlugin.permissionGroup@@',
-            options : [
+            "key" : "permissionGroup",
+            "label" : "@@submitPlugin.permissionGroup@@",
+            "options" : [
               {
-                value : '',
-                label : ''
+                "value" : "",
+                "label" : ""
               },
               {
-                value : 'permission1',
-                label : '@@submitPlugin.permission1@@'
+                "value" : "permission1",
+                "label" : "@@submitPlugin.permission1@@"
               },
               {
-                value : 'permission2',
-                label : '@@submitPlugin.permission2@@'
+                "value" : "permission2",
+                "label" : "@@submitPlugin.permission2@@"
               },
               {
-                value : 'permission3',
-                label : '@@submitPlugin.permission3@@'
+                "value" : "permission3",
+                "label" : "@@submitPlugin.permission3@@"
+              },
+              {
+                "value" : "permission4",
+                "label" : "@@submitPlugin.permission4@@"
+              },
+              {
+                "value" : "permission5",
+                "label" : "@@submitPlugin.permission5@@"
+              },
+              {
+                "value" : "permission6",
+                "label" : "@@submitPlugin.permission6@@"
               }
             ]
           },
           {
-            key : 'actionType',
-            label : '@@submitPlugin.actionType@@',
-            value :'common',
-            options : [
+            "key" : "actionType",
+            "label" : "@@submitPlugin.actionType@@",
+            "value" :"common",
+            "options" : [
               {
-                value : 'complete',
-                label : 'Complete'
+                "value" : "complete",
+                "label" : "Complete"
               }, {
-                value : 'revise',
-                label : 'Revise'
+                "value" : "revise",
+                "label" : "Revise"
               }, {
-                value : 'reject',
-                label : 'Reject'
+                "value" : "reject",
+                "label" : "Reject"
               }, {
-                value : 'common',
-                label : 'Common'
+                "value" : "common",
+                "label" : "Common"
               }
             ]
           },
           {
-            key : 'ignoreValidation',
-            label : '@@submitPlugin.ignoreValidation@@',
-            options : [
+            "key" : "ignoreValidation",
+            "label" : "@@submitPlugin.ignoreValidation@@",
+            "options" : [
               {
-                value : 'false',
-                label : 'No'
+                "value" : "false",
+                "label" : "No"
               },
               {
-                value : 'true',
-                label : 'Yes'
+                "value" : "true",
+                "label" : "Yes"
               }
             ]
           },
           {
-            key : 'confirmationMessage',
-            label : '@@submitPlugin.confirmationMessage@@'
+            "key" : "confirmationMessage",
+            "label" : "@@submitPlugin.confirmationMessage@@",
+            "value": "@@submitPlugin.confirmationMessage.value@@"
           }
         ]
       },
       {
-        name : 'workflowVariable',
-        label : '@@submitPlugin.workflowVariable@@',
-        type : 'textfield'
+        "name" : "workflowVariable",
+        "label" : "@@submitPlugin.workflowVariable@@",
+        "type" : "textfield"
       }
     ]
   },
   {
-    title : '@@submitPlugin.permissionGroup@@',
-    properties : [
+    "title" : "@@submitPlugin.permissionGroup@@",
+    "properties" : [
       {
-        name : 'permission1',
-        label : '@@submitPlugin.permission1@@',
-        type : 'elementselect',
-        options_ajax : '[CONTEXT_PATH]/web/property/json/getElements?classname=org.joget.apps.userview.model.UserviewPermission',
-        url : '[CONTEXT_PATH]/web/property/json[APP_PATH]/getPropertyOptions'
+        "name" : "permission1",
+        "label" : "@@submitPlugin.permission1@@",
+        "type" : "elementselect",
+        "options_ajax" : "[CONTEXT_PATH]/web/property/json/getElements?classname=org.joget.apps.userview.model.UserviewPermission",
+        "url" : "[CONTEXT_PATH]/web/property/json[APP_PATH]/getPropertyOptions"
       },
       {
-        name : 'permission2',
-        label : '@@submitPlugin.permission2@@',
-        type : 'elementselect',
-        options_ajax : '[CONTEXT_PATH]/web/property/json/getElements?classname=org.joget.apps.userview.model.UserviewPermission',
-        url : '[CONTEXT_PATH]/web/property/json[APP_PATH]/getPropertyOptions'
+        "name" : "permission2",
+        "label" : "@@submitPlugin.permission2@@",
+        "type" : "elementselect",
+        "options_ajax" : "[CONTEXT_PATH]/web/property/json/getElements?classname=org.joget.apps.userview.model.UserviewPermission",
+        "url" : "[CONTEXT_PATH]/web/property/json[APP_PATH]/getPropertyOptions"
       },
       {
-        name : 'permission3',
-        label : '@@submitPlugin.permission3@@',
-        type : 'elementselect',
-        options_ajax : '[CONTEXT_PATH]/web/property/json/getElements?classname=org.joget.apps.userview.model.UserviewPermission',
-        url : '[CONTEXT_PATH]/web/property/json[APP_PATH]/getPropertyOptions'
+        "name" : "permission3",
+        "label" : "@@submitPlugin.permission3@@",
+        "type" : "elementselect",
+        "options_ajax" : "[CONTEXT_PATH]/web/property/json/getElements?classname=org.joget.apps.userview.model.UserviewPermission",
+        "url" : "[CONTEXT_PATH]/web/property/json[APP_PATH]/getPropertyOptions"
+      },
+      {
+        "name" : "permission4",
+        "label" : "@@submitPlugin.permission4@@",
+        "type" : "elementselect",
+        "options_ajax" : "[CONTEXT_PATH]/web/property/json/getElements?classname=org.joget.apps.userview.model.UserviewPermission",
+        "url" : "[CONTEXT_PATH]/web/property/json[APP_PATH]/getPropertyOptions"
+      },
+      {
+        "name" : "permission5",
+        "label" : "@@submitPlugin.permission5@@",
+        "type" : "elementselect",
+        "options_ajax" : "[CONTEXT_PATH]/web/property/json/getElements?classname=org.joget.apps.userview.model.UserviewPermission",
+        "url" : "[CONTEXT_PATH]/web/property/json[APP_PATH]/getPropertyOptions"
+      },
+      {
+        "name" : "permission6",
+        "label" : "@@submitPlugin.permission6@@",
+        "type" : "elementselect",
+        "options_ajax" : "[CONTEXT_PATH]/web/property/json/getElements?classname=org.joget.apps.userview.model.UserviewPermission",
+        "url" : "[CONTEXT_PATH]/web/property/json[APP_PATH]/getPropertyOptions"
       }
     ]
   }
