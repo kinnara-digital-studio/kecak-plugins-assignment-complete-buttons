@@ -47,6 +47,22 @@
               {
                 "value" : "permission6",
                 "label" : "@@submitPlugin.permission6@@"
+              },
+              {
+                "value" : "permission7",
+                "label" : "@@submitPlugin.permission7@@"
+              },
+              {
+                "value" : "permission8",
+                "label" : "@@submitPlugin.permission8@@"
+              },
+              {
+                "value" : "permission9",
+                "label" : "@@submitPlugin.permission9@@"
+              },
+              {
+                "value" : "permission10",
+                "label" : "@@submitPlugin.permission10@@"
               }
             ]
           },
