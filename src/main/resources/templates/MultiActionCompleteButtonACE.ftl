@@ -23,16 +23,17 @@
 
                             <div class="modal-footer">
                                 <button id="${element.properties.elementUniqueKey!}${elementParamName}_${option.value!}_cancel" name="${elementParamName}_cancel" type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                                <button id="${element.properties.elementUniqueKey!}${elementParamName}_${option.value!}"        name="${elementParamName}" type="submit" value="${option.value!}" class="form-button btn btn-danger btn-ok">Confirm</button>
+                                <button id="${element.properties.elementUniqueKey!}${elementParamName}_${option.value!}_confirm" name="${elementParamName}" type="submit" value="${option.value!}" class="form-button btn btn-danger btn-ok">Confirm</button>
                             </div>
                         </div>
                     </div>
                 </div>
                 <script>
                     $(document).ready(function() {
-                        $("#${element.properties.elementUniqueKey!}${elementParamName}_${option.value!}_cancel").on('click',function() {
-                            setTimeout($.unblockUI, 0);
-                        });
+                        $("#${element.properties.elementUniqueKey!}${elementParamName}_${option.value!}_cancel")
+                            .on('click',function() {
+                                setTimeout($.unblockUI, 0);
+                            });
                     });
                 </script>
             <#else>
