@@ -1,7 +1,8 @@
-package com.kinnara.kecakplugins.assignmentcompletebuttons;
+package com.kinnarastudio.kecakplugins.assignmentcompletebuttons.form.button;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.ResourceBundle;
 
 import org.joget.apps.app.service.AppUtil;
 import org.joget.apps.form.model.Form;
@@ -10,6 +11,7 @@ import org.joget.apps.form.model.FormData;
 import org.joget.apps.form.service.FormUtil;
 import org.joget.apps.workflow.lib.AssignmentWithdrawButton;
 import org.joget.commons.util.LogUtil;
+import org.joget.plugin.base.PluginManager;
 import org.joget.workflow.model.WorkflowAssignment;
 import org.joget.workflow.model.WorkflowProcessResult;
 import org.joget.workflow.model.service.WorkflowManager;
@@ -60,7 +62,7 @@ public class RunProcessButton extends AssignmentWithdrawButton implements FormBu
 	}
 	
 	public String getPropertyOptions() {
-		return AppUtil.readPluginResource(getClassName(), "properties/RunProcessButton.json", null, true, "messages/RunProcessButton");
+		return AppUtil.readPluginResource(getClassName(), "properties/form/button/RunProcessButton.json", null, true, "messages/RunProcessButton");
 	}
 	
 	@Override
@@ -80,7 +82,10 @@ public class RunProcessButton extends AssignmentWithdrawButton implements FormBu
 
 	@Override
 	public String getVersion() {
-		return getClass().getPackage().getImplementationVersion();
+		PluginManager pluginManager = (PluginManager) AppUtil.getApplicationContext().getBean("pluginManager");
+		ResourceBundle resourceBundle = pluginManager.getPluginMessageBundle(getClassName(), "/messages/BuildNumber");
+		String buildNumber = resourceBundle.getString("buildNumber");
+		return buildNumber;
 	}
 
 	public String getFormBuilderCategory() {

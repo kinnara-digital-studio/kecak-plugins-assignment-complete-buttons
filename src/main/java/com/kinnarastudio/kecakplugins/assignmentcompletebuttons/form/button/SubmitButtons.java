@@ -1,11 +1,13 @@
-package com.kinnara.kecakplugins.assignmentcompletebuttons;
+package com.kinnarastudio.kecakplugins.assignmentcompletebuttons.form.button;
 
 import org.joget.apps.app.service.AppUtil;
 import org.joget.apps.form.model.*;
 import org.joget.apps.form.service.FormUtil;
 import org.joget.apps.workflow.lib.AssignmentCompleteButton;
+import org.joget.plugin.base.PluginManager;
 
 import java.util.Map;
+import java.util.ResourceBundle;
 
 @Deprecated
 public class SubmitButtons extends AssignmentCompleteButton implements FormBuilderPaletteElement {
@@ -48,7 +50,7 @@ public class SubmitButtons extends AssignmentCompleteButton implements FormBuild
 	}
 
 	public String getPropertyOptions() {
-		return AppUtil.readPluginResource(getClassName(), "properties/SubmitButtons.json", null, true, "messages/SubmitButtons");
+		return AppUtil.readPluginResource(getClassName(), "properties/form/button/SubmitButtons.json", null, true, "messages/SubmitButtons");
 	}
 
 	@Override
@@ -63,7 +65,10 @@ public class SubmitButtons extends AssignmentCompleteButton implements FormBuild
 
 	@Override
 	public String getVersion() {
-		return getClass().getPackage().getImplementationVersion();
+		PluginManager pluginManager = (PluginManager) AppUtil.getApplicationContext().getBean("pluginManager");
+		ResourceBundle resourceBundle = pluginManager.getPluginMessageBundle(getClassName(), "/messages/BuildNumber");
+		String buildNumber = resourceBundle.getString("buildNumber");
+		return buildNumber;
 	}
 	
 	@Override

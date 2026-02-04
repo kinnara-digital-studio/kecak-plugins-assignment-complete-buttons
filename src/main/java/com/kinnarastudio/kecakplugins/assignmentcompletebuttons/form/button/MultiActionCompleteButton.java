@@ -1,4 +1,4 @@
-package com.kinnara.kecakplugins.assignmentcompletebuttons;
+package com.kinnarastudio.kecakplugins.assignmentcompletebuttons.form.button;
 
 import org.joget.apps.app.dao.MessageDao;
 import org.joget.apps.app.model.AppDefinition;
@@ -20,6 +20,9 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+/**
+ * Multi Action Complete Button Element
+ */
 public class MultiActionCompleteButton extends AssignmentCompleteButton {
     @Override
     public FormData actionPerformed(Form form, final FormData formData) {
@@ -53,7 +56,7 @@ public class MultiActionCompleteButton extends AssignmentCompleteButton {
     }
 
     public String getPropertyOptions() {
-        return AppUtil.readPluginResource(getClassName(), "properties/MultiActionCompleteButton.json", null, true, "messages/MultiActionCompleteButton");
+        return AppUtil.readPluginResource(getClassName(), "properties/form/button/MultiActionCompleteButton.json", null, true, "messages/MultiActionCompleteButton");
     }
 
     @Override
@@ -68,7 +71,10 @@ public class MultiActionCompleteButton extends AssignmentCompleteButton {
 
     @Override
     public String getVersion() {
-        return getClass().getPackage().getImplementationVersion();
+        PluginManager pluginManager = (PluginManager) AppUtil.getApplicationContext().getBean("pluginManager");
+        ResourceBundle resourceBundle = pluginManager.getPluginMessageBundle(getClassName(), "/messages/BuildNumber");
+        String buildNumber = resourceBundle.getString("buildNumber");
+        return buildNumber;
     }
 
     private UserviewPermission getPermissionObject(String permissionPropertyName, FormData formData) {
@@ -140,15 +146,5 @@ public class MultiActionCompleteButton extends AssignmentCompleteButton {
         properties.put("options", options);
 
         return FormUtil.generateElementHtml(this, formData, template, properties);
-    }
-
-    @Override
-    public String renderTemplate(FormData formData, Map properties) {
-        return this.renderTemplate("MultiActionCompleteButton.ftl", formData, properties);
-    }
-
-    @Override
-    public String renderAceTemplate(FormData formData, @SuppressWarnings("rawtypes") Map dataModel) {
-        return this.renderTemplate("MultiActionCompleteButtonACE.ftl", formData, dataModel);
     }
 }

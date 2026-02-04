@@ -1,0 +1,28 @@
+[
+  {
+    "properties": [
+      {
+        "name": "confirmation",
+        "label": "Confirmation Message",
+        "type": "textfield",
+        "value": "Please Confirm"
+      },
+      {
+        "name": "workflowVariables",
+        "label": "Workflow Variables",
+        "type": "grid",
+        "columns": [
+          {
+            "key": "variable",
+            "label": "Variable",
+            "required": "true"
+          },
+          {
+            "key": "value",
+            "label": "Value"
+          }
+        ]
+      }
+    ]
+  }
+]
